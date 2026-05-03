@@ -112,7 +112,7 @@ def make_call(phone, temp, hr):
 
         print("📞 Calling:", phone)
 
-        client = Client(settings.TWILIO_SID, settings.TWILIO_AUTH)
+        client = Client(os.getenv("TWILIO_SID"), os.getenv("TWILIO_AUTH"))
 
         twiml = f"""
         <Response>
@@ -124,7 +124,7 @@ def make_call(phone, temp, hr):
 
         call = client.calls.create(
             to=phone,
-            from_=settings.TWILIO_NUMBER,
+            from_=os.getenv("TWILIO_NUMBER"),
             twiml=twiml
         )
 
